@@ -11,15 +11,16 @@ This repository contains R code and data used to reproduce the analyses and figu
 
 ## Code file description
 ### Notes
+- Scripts to be run in numerical order.
 - The raw data required for several preprecessing steps (scripts 02, 03, 04, and part of 05) are not included in the code package due to their large file sizes. Data sources and instructions are provided below and within the scripts. We have also included the processed data (i.e. outputs from these scripts) that can be used for running the subsequent scripts for the analyses.
 - Model fitting steps are computationally intensive and may require substantial rutime without parallelization on computing clusters (e.g., scripts 07 and supp01). We have included the main model outputs (in the `output/` folder) in the code package so that visualization script (script 08) can be run directly.
 ### Data processing
-- `scripts/01_create_raster_template.R`: create raster template for subsequent analyses.
+- `scripts/01_create_raster_template.R`: create raster template to be used in subsequent analyses.
 - `scripts/02_process_range_data.R`: processes distribution data and exports breeding range maps for each species.
 - `scripts/03_process_climate_data.R`: processes climatic data and prepares breeding season climate layers.
 - `scripts/04_compile_bird_grid.R`: compiles species distribution data and extract terrestrial grid cells.
 - `scripts/05_compute_predator_diversity.R`: process predator distribution data and generate predator species richness map.
-- `scripts/06_compile_species_data.R`: compiles all species-level data including environmental variables and species traits (generate Tables S1 & S3, Figure S3).
+- `scripts/06_compile_species_data.R`: compiles species-level data environmental variables and trait data (generate Tables S1 & S3, Figure S3).
 ### Main analysis
 - `scripts/07_build_phylo_models.R`: builds phylogenetic logistic regression models.
 ### Plotting
@@ -55,9 +56,10 @@ This repository contains R code and data used to reproduce the analyses and figu
 - `data/processed/breeding_map/AOH_mig/` and `data/processed/breeding_map/AOH_nonmig/`: Contain breeding distribution of migratory and nonmigratory species, respectively, as `.tif` raster files, one file per species, projected onto the template raster. (Files not included due to large file size)
 - `data/processed/trait/`
     - `sp_envi.csv`: Species-environment table, with species as rows and environmental (biotic and climatic) variables as columns.
-    - `sp_traits.csv`: Speices trait table, with species as rows and columns containing nest traits, other species traits, and environmental variables.
-    - `sp_traits_pca.csv`: Similar to `sp_traits.csv`, but includes additional PC1 and PC2 columns derived from climatic variables.
-    - `sp_traits_pca_lat.csv`: Similar to `sp_traits_pca.csv` but includes an additional "centroid latitude" column for each species (for supplementary analysis).
+    - `sp_traits_pca.csv`: Speices trait table, with species as rows and columns containing nest traits, other species traits, and environmental variables (including PC1 & PC2).
+    - `sp_traits_pca_north.csv`: Same as `sp_traits_pca.csv` but restricted to the Northern hemisphere (supplementary analysis). 
+    - `sp_traits_pca_cavity.csv`: Similar to `sp_traits_pca.csv` but includes additional columns specifying primary/secondary cavity use for each species (supplementary analysis).
+    - `sp_traits_pca_lat.csv`: Similar to `sp_traits_pca.csv` but includes an additional "centroid latitude" column for each species (supplementary analysis).
 - `data/processed/trait/`: Similar to corresponding files in `data/processed/trait/` but restricted to species and environmental values in the Northern hemisphere.
 - `data/processed/predator/`
     - Subfolders `Mammals_carnivora/`, `Mammals_rodentia/`, and `snake` contains rasters of nest predator species distribution in `.tif` files, projected onto the template raster, one file per species. (Files not included due to large file size)
@@ -65,7 +67,7 @@ This repository contains R code and data used to reproduce the analyses and figu
     - `SR_carnivora.tif`, `SR_rodentia.tif`, `SR_snake.tif`, and `SR_predator_bird.tif`: Species richness rasters for Carnivora, Rodentia, snakes, and nest predatory birds, respectively, preojected onto the template raster.
     - `predatorSR.tif`: Spatial distribution of total predator species richness, projected onto template raster.
 - `sp_occur.rds`: Sparse species occurrence matrix in `lgCMatrix` format (`Matrix` package in R), where rows represent land cell indices, columns represent bird species, and values indicate species presence/absence.
-- `sp_north.rds`: Similar to `sp_occur.rds`, but restricted to Northern hemisphere land cells and species.
+- `sp_north.rds`: Similar to `sp_occur.rds`, but restricted to Northern hemisphere land cells and species (supplementary analysis).
 
 ## Output data description
 - `output/model_pred/`: Ourpurs from the predation models.
